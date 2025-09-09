@@ -8,6 +8,10 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 
+/**
+ * Controlador responsável por gerenciar a lógica de negócio e validações da aplicação.
+ * Atua como intermediário entre a interface gráfica (View) e o acesso ao banco de dados (DAO).
+ */
 
 public class GameController {
     private GameDAO dao;
@@ -20,6 +24,13 @@ public class GameController {
         }
     }
 
+    /**
+     * Adiciona um novo jogo à coleção.
+     * Valida os dados do jogo antes de inseri-lo no banco e exibe mensagens de sucesso ou erro.
+     *
+     * @param game O objeto Game contendo os dados do jogo a ser adicionado.
+     */
+
     public void addGame(Game game) {
         try {
             validateGame(game);
@@ -30,6 +41,12 @@ public class GameController {
         }
     }
 
+    /**
+     * Lista os jogos da coleção com base em filtros opcionais de gênero, plataforma ou status.
+     * Retorna uma lista vazia em caso de erro no acesso ao banco de dados.
+     *
+     */
+
     public List<Game> listGames(String genre, String platform, String status) {
         try {
             return dao.read(genre, platform, status);
@@ -38,6 +55,13 @@ public class GameController {
             return new ArrayList<>();
         }
     }
+
+    /**
+     * Atualiza as informações de um jogo existente na coleção.
+     * Valida os dados antes da atualização e exibe mensagens de sucesso ou erro.
+     *
+     * @param game O objeto Game com as informações atualizadas.
+     */
 
     public void updateGame(Game game) {
         try {
@@ -48,6 +72,13 @@ public class GameController {
             JOptionPane.showMessageDialog(null, "Erro ao atualizar jogo: " + e.getMessage(), "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
+
+    /**
+     * Remove um jogo da coleção com base no seu ID.
+     * Exibe mensagens de sucesso ou erro após a tentativa de remoção.
+     *
+     * @param id O identificador único do jogo a ser removido.
+     */
 
     public void deleteGame(int id) {
         try {

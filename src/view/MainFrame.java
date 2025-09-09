@@ -13,6 +13,12 @@ import java.util.List;
 
 import static javax.swing.JOptionPane.NO_OPTION;
 
+/**
+ * Janela principal da interface gráfica do Gerenciador de Coleção de Games.
+ * Utiliza Swing para exibir uma tabela com os jogos cadastrados, filtros para busca
+ * e um menu com ações para gerenciar a coleção (adicionar, atualizar, remover e gerar relatórios).
+ */
+
 public class MainFrame extends JFrame {
     private GameController controller;
     private JTable table;
@@ -26,7 +32,7 @@ public class MainFrame extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
 
-        // Menu
+
         JMenuBar menuBar = new JMenuBar();
         JMenu menu = new JMenu("Ações");
         JMenuItem addItem = new JMenuItem("Cadastrar Novo Jogo");
@@ -47,7 +53,7 @@ public class MainFrame extends JFrame {
         menuBar.add(menu);
         setJMenuBar(menuBar);
 
-        // Filters
+
         JPanel filterPanel = new JPanel();
         filterPanel.add(new JLabel("Gênero:"));
         filterGenre = new JTextField(10);
@@ -63,12 +69,11 @@ public class MainFrame extends JFrame {
         filterPanel.add(filterButton);
         add(filterPanel, BorderLayout.NORTH);
 
-        // Table
         tableModel = new DefaultTableModel(new String[]{"ID", "Título", "Gênero", "Plataforma", "Ano", "Status", "Nota"}, 0);
         table = new JTable(tableModel);
         TableRowSorter<DefaultTableModel> sorter = new TableRowSorter<>(tableModel);
         table.setRowSorter(sorter);
-        // Enable sorting by title (col 1) or year (col 4)
+
         JScrollPane scrollPane = new JScrollPane(table);
         add(scrollPane, BorderLayout.CENTER);
 

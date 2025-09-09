@@ -5,11 +5,6 @@ import model.Game;
 import javax.swing.*;
 import java.awt.*;
 
-/**
- * Dialog for adding/updating a game.
- *
- * @author YourName
- */
 public class GameDialog extends JDialog {
     private JTextField titleField, genreField, platformField, yearField, noteField;
     private JComboBox<String> statusCombo;

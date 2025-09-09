@@ -1,5 +1,9 @@
 package model;
-
+/**
+ * Representa um jogo na coleção de jogos do usuário.
+ * Esta classe modela as propriedades de um jogo, incluindo identificador,
+ * título, gênero, plataforma, ano de lançamento, status e nota.
+ */
 public class Game {
     private int id;
     private String title;
@@ -9,17 +13,6 @@ public class Game {
     private String status;
     private int note; // 0 to 10
 
-    /**
-     * Constructor for Game.
-     *
-     * @param id          The unique identifier.
-     * @param title       The title of the game.
-     * @param genre       The genre of the game.
-     * @param platform    The platform of the game.
-     * @param yearLaunch  The launch year.
-     * @param status      The status ("Jogando", "Concluído", "Wishlist").
-     * @param note        The rating (0-10).
-     */
     public Game(int id, String title, String genre, String platform, int yearLaunch, String status, int note) {
         this.id = id;
         this.title = title;

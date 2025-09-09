@@ -7,6 +7,11 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
 
+/**
+ * Objeto de Acesso a Dados (DAO) para operações com jogos no banco de dados H2.
+ * Gerencia todas as operações CRUD (criar, ler, atualizar, excluir) e relatórios,
+ * utilizando JDBC para interação com o banco de dados embarcado H2.
+ */
 
 public class GameDAO {
     private static final String DB_URL = "jdbc:h2:~/gamecollection";
@@ -17,11 +22,20 @@ public class GameDAO {
     public GameDAO() {
         createTableIfNotExists();
     }
-
+    /**
+     * Estabelece uma conexão com o banco de dados H2.
+     *
+     * @return Uma conexão ativa com o banco.
+     * @throws SQLException Se ocorrer um erro ao conectar.
+     */
     private Connection getConnection() throws SQLException {
         return DriverManager.getConnection(DB_URL, USER, PASS);
     }
-
+    /**
+     * Cria a tabela 'games' no banco de dados, caso ela ainda não exista.
+     * A tabela armazena informações dos jogos com os campos: id, title, genre,
+     * platform, year_launch, status e note.
+     */
     private void createTableIfNotExists() {
         String sql = "CREATE TABLE IF NOT EXISTS games (" +
                 "id INT AUTO_INCREMENT PRIMARY KEY, " +
@@ -41,10 +55,11 @@ public class GameDAO {
     }
 
     /**
-     * Adds a new game to the database.
+     * Adiciona um novo jogo ao banco de dados.
+     * Realiza validações para evitar duplicatas, anos inválidos ou notas fora do intervalo.
      *
-     * @param game The game to add.
-     * @throws SQLException If database error occurs.
+     * @param game O objeto Game contendo os dados do jogo a ser adicionado.
+     * @throws SQLException Se ocorrer um erro no banco ou nas validações.
      */
     public void create(Game game) throws SQLException {
         if (isDuplicate(game.getTitle(), game.getPlatform())) {
@@ -72,7 +87,10 @@ public class GameDAO {
             }
         }
     }
-
+    /**
+     * Verifica se já existe um jogo com o mesmo título e plataforma no banco.
+     * Usado para evitar duplicatas durante a criação ou atualização de jogos.
+     */
     private boolean isDuplicate(String title, String platform) throws SQLException {
         String sql = "SELECT COUNT(*) FROM games WHERE title = ? AND platform = ?";
         try (Connection conn = getConnection();
@@ -83,15 +101,9 @@ public class GameDAO {
             return rs.next() && rs.getInt(1) > 0;
         }
     }
-
     /**
-     * Reads all games, with optional filters.
-     *
-     * @param genre    Filter by genre (null to ignore).
-     * @param platform Filter by platform (null to ignore).
-     * @param status   Filter by status (null to ignore).
-     * @return List of games.
-     * @throws SQLException If database error.
+     * Recupera uma lista de jogos do banco, com filtros opcionais por gênero,
+     * plataforma ou status.
      */
     public List<Game> read(String genre, String platform, String status) throws SQLException {
         List<Game> games = new ArrayList<>();
@@ -117,12 +129,6 @@ public class GameDAO {
         return games;
     }
 
-    /**
-     * Updates a game in the database.
-     *
-     * @param game The game to update.
-     * @throws SQLException If database error.
-     */
     public void update(Game game) throws SQLException {
         if (game.getYearLaunch() > CURRENT_YEAR) {
             throw new SQLException("Ano de lançamento inválido (no futuro).");
@@ -156,12 +162,6 @@ public class GameDAO {
         }
     }
 
-    /**
-     * Deletes a game by ID.
-     *
-     * @param id The ID to delete.
-     * @throws SQLException If database error.
-     */
     public void delete(int id) throws SQLException {
         String sql = "DELETE FROM games WHERE id = ?";
         try (Connection conn = getConnection();
@@ -171,13 +171,6 @@ public class GameDAO {
         }
     }
 
-    /**
-     * Generates a report of completed games by platform or genre.
-     *
-     * @param by "platform" or "genre"
-     * @return Report string.
-     * @throws SQLException If database error.
-     */
     public String generateReport(String by) throws SQLException {
         String sql = "SELECT " + by + ", COUNT(*) AS count FROM games WHERE status = 'Concluído' GROUP BY " + by;
         StringBuilder report = new StringBuilder("Relatório de jogos concluídos por " + by + ":\n");
